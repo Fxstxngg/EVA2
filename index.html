@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Gestión de Usuarios | EVA 2</title>
+  <meta name="description" content="Sistema de administración de usuarios con registro, filtrado y gestión de estados">
+  <link rel="stylesheet" href="bootstrap.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="main-header">
+    <div class="header-bg"></div>
+    <div class="container header-content">
+      <div class="header-left">
+        <div class="logo-icon">
+          <span>👥</span>
+        </div>
+        <div>
+          <h1>Panel de Usuarios</h1>
+          <p class="header-sub">Gestión inteligente &bull; EVA 2</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="live-dot"></div>
+        <span>Sistema Activo</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+
+    <!-- STATS -->
+    <section class="stats-row" id="stats-row">
+      <div class="stat-card stat-total">
+        <div class="stat-icon">📊</div>
+        <div class="stat-number" id="stat-total">3</div>
+        <div class="stat-label">Total Registrados</div>
+        <div class="stat-bar"><div class="stat-bar-fill total-fill"></div></div>
+      </div>
+      <div class="stat-card stat-active">
+        <div class="stat-icon">✅</div>
+        <div class="stat-number" id="stat-activos">2</div>
+        <div class="stat-label">Activos</div>
+        <div class="stat-bar"><div class="stat-bar-fill active-fill"></div></div>
+      </div>
+      <div class="stat-card stat-inactive">
+        <div class="stat-icon">⛔</div>
+        <div class="stat-number" id="stat-inactivos">1</div>
+        <div class="stat-label">Inactivos</div>
+        <div class="stat-bar"><div class="stat-bar-fill inactive-fill"></div></div>
+      </div>
+    </section>
+
+    <div class="row g-4">
+
+      <!-- FORMULARIO -->
+      <div class="col-lg-4">
+        <div class="panel-card form-card">
+          <div class="panel-card-header">
+            <span class="panel-icon">➕</span>
+            <h2>Nuevo Usuario</h2>
+          </div>
+          <div id="errores" class="error-box" style="display:none;"></div>
+          <form id="form-usuario" autocomplete="off">
+            <div class="form-floating-group">
+              <input type="text" id="inp-nombre" class="custom-input" placeholder=" " required>
+              <label for="inp-nombre">Nombre completo</label>
+              <div class="input-line"></div>
+            </div>
+            <div class="form-floating-group">
+              <input type="number" id="inp-edad" class="custom-input" placeholder=" " min="1" required>
+              <label for="inp-edad">Edad</label>
+              <div class="input-line"></div>
+            </div>
+            <div class="form-floating-group">
+              <select id="inp-rol" class="custom-input">
+                <option value="Usuario">👤 Usuario</option>
+                <option value="Administrador">🛡️ Administrador</option>
+              </select>
+              <label for="inp-rol" class="always-up">Rol</label>
+              <div class="input-line"></div>
+            </div>
+            <button type="submit" class="btn-submit">
+              <span class="btn-text">Agregar Usuario</span>
+              <span class="btn-icon">→</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- TABLA -->
+      <div class="col-lg-8">
+        <div class="panel-card table-card">
+          <div class="panel-card-header">
+            <div>
+              <span class="panel-icon">📋</span>
+              <h2>Directorio de Usuarios</h2>
+            </div>
+            <div class="filter-controls">
+              <select id="filtro-rol" class="filter-select">
+                <option value="Todos">Todos los roles</option>
+                <option value="Administrador">🛡️ Administradores</option>
+                <option value="Usuario">👤 Usuarios</option>
+              </select>
+              <select id="orden-edad" class="filter-select">
+                <option value="ninguno">Sin ordenar</option>
+                <option value="asc">Edad ↑</option>
+                <option value="desc">Edad ↓</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table class="user-table">
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Edad</th>
+                  <th>Rol</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-body"></tbody>
+            </table>
+            <div id="empty-state" class="empty-state" style="display:none;">
+              <div class="empty-icon">🔍</div>
+              <p>No se encontraron usuarios</p>
+              <span>Intenta cambiar los filtros o agrega uno nuevo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="main-footer">
+    <p>EVA 2 &mdash; Panel de Gestión de Usuarios &bull; Desarrollado con HTML, CSS y JavaScript</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
